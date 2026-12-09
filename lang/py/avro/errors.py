@@ -123,6 +123,17 @@ class ConnectionClosedException(AvroException):
     """Raised when attempting IPC on a closed connection."""
 
 
+class MessageTruncatedException(AvroException):
+    """Raised when a framed message ends before its declared length was received.
+
+    A peer stopped sending in the middle of a buffer length header or a buffer
+    body, so the message can never be completed. This is a transport-level
+    failure (unlike a complete but malformed message, which is reported to the
+    caller as an RPC error): the affected connection cannot continue and is
+    closed, while other connections are unaffected.
+    """
+
+
 class ProtocolParseException(AvroException):
     """Raised when a protocol failed to parse."""
 
