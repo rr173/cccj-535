@@ -20,6 +20,8 @@
    :members:
 .. automodule:: avro.datafile
    :members:
+.. automodule:: avro.strict_projection
+   :members:
 .. automodule:: avro.ipc
    :members:
 .. automodule:: avro.protocol

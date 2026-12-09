@@ -268,6 +268,13 @@ def _parse_args() -> argparse.Namespace:
 
 
 def main() -> int:
+    # The strict projection archiver has its own streaming CLI and report
+    # schema; expose it through the standard ``avro`` command as well.
+    if sys.argv[1:2] in (["strict-project"], ["strict_project"], ["project"]):
+        from avro.strict_projection import main as strict_projection_main
+
+        return strict_projection_main(sys.argv[2:])
+
     args = _parse_args()
     if args.command == "cat":
         return cat(args.files, args.print_schema, args.header, args.format, args.filter, args.skip, args.count, args.fields)

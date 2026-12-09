@@ -48,6 +48,8 @@ build-backend = "setuptools.build_meta"
 
 [project.scripts]
 avro = "avro.__main__:main"
+avro-strict-project = "avro.strict_projection:main"
+avro-project = "avro.strict_projection:main"
 
 [project.optional-dependencies]
 snappy = ["python-snappy"]
